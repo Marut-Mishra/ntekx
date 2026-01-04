@@ -1,0 +1,390 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+   THEME TOKENS — SINGLE GLASS CANVAS
+   ========================================================= */
+
+:root {
+  /* Canvas */
+  --canvas-base: #0b0d11;
+
+  /* Atmospheric light */
+  --canvas-radial-1: rgba(255, 255, 255, 0.045);
+  --canvas-radial-2: rgba(255, 255, 255, 0.025);
+  --canvas-diffusion: rgba(255, 255, 255, 0.02);
+
+  /* Ambient system fields */
+  --ambient-wide: rgba(255, 255, 255, 0.035);
+  --ambient-mid: rgba(255, 255, 255, 0.025);
+  --ambient-tight: rgba(255, 255, 255, 0.015);
+
+  /* Glass */
+  --glass-bg: rgba(255, 255, 255, 0.035);
+  --glass-bg-strong: rgba(255, 255, 255, 0.06);
+  --glass-blur: 12px;
+
+  /* Typography */
+  --text-primary: #f4f4f5;
+  --text-muted: rgba(244, 244, 245, 0.65);
+
+  /* Page gutter */
+  --page-gutter: clamp(0.75rem, 2.5vw, 1.5rem);
+
+  --border-subtle: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.18);
+}
+
+/* =========================================================
+   LIGHT THEME
+   ========================================================= */
+
+[data-theme="light"] {
+  /* Graphite paper canvas (NOT white) */
+  --canvas-base: #e6e9ef;
+
+  /* Atmospheric structure (ink-based, restrained) */
+  --canvas-radial-1: rgba(0, 0, 0, 0.065);
+  --canvas-radial-2: rgba(0, 0, 0, 0.045);
+  --canvas-diffusion: rgba(0, 0, 0, 0.035);
+
+  /* Ambient fields */
+  --ambient-wide: rgba(0, 0, 0, 0.06);
+  --ambient-mid: rgba(0, 0, 0, 0.042);
+  --ambient-tight: rgba(0, 0, 0, 0.026);
+
+  /* Glass = paper laminate */
+  --glass-bg: rgba(255, 255, 255, 0.58);
+  --glass-bg-strong: rgba(255, 255, 255, 0.72);
+
+  /* Typography */
+  --text-primary: #0b0d11;
+  --text-muted: rgba(11, 13, 17, 0.65);
+
+  /* Structural borders */
+  --border-subtle: rgba(0, 0, 0, 0.14);
+  --border-strong: rgba(0, 0, 0, 0.22);
+}
+
+/* =========================================================
+   VERTICAL RHYTHM SYSTEM
+   ========================================================= */
+
+:root {
+  --space-section: clamp(6rem, 12vh, 10rem);
+  --space-section-tight: clamp(4rem, 8vh, 6rem);
+  --space-stack-lg: 3rem;
+  --space-stack-md: 1.75rem;
+  --space-stack-sm: 1.25rem;
+}
+
+/* =========================================================
+   ROOT CANVAS — SINGLE CONTINUOUS PLANE
+   ========================================================= */
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  background: var(--canvas-base);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  padding: 0;
+  overscroll-behavior-y: none;
+}
+
+::selection {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* =========================================================
+   GLOBAL AMBIENT SYSTEM FIELD (STEP 1)
+   ========================================================= */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+
+  background:
+    /* Wide left system field */
+    radial-gradient(
+      1400px 900px at 20% 15%,
+      var(--ambient-wide),
+      transparent 65%
+    ),
+
+    /* Right counterbalance */
+    radial-gradient(
+      1200px 800px at 85% 85%,
+      var(--ambient-mid),
+      transparent 70%
+    ),
+
+    /* Central diffusion (non-focal) */
+    radial-gradient(
+      900px 600px at 50% 50%,
+      var(--ambient-tight),
+      transparent 75%
+    );
+}
+
+/* Mobile simplification */
+@media (max-width: 768px) {
+  body::before {
+    background:
+      radial-gradient(
+        800px 600px at 50% 20%,
+        var(--ambient-tight),
+        transparent 70%
+      );
+  }
+}
+
+/* =========================================================
+   GLASS UTILITIES
+   ========================================================= */
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-radius: 18px;
+}
+
+.glass-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(calc(var(--glass-blur) + 3px));
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 3px));
+  border-radius: 20px;
+}
+
+/* =========================================================
+   MICRO-MOTION (PERCEPTUAL ONLY)
+   ========================================================= */
+
+.surface {
+  transition:
+    background 120ms linear,
+    box-shadow 120ms linear,
+    border-color 120ms linear;
+}
+
+.surface:hover {
+  background: var(--glass-bg-strong);
+}
+
+.interactive {
+  transition: color 120ms linear;
+}
+
+.interactive:hover {
+  color: var(--text-primary);
+}
+
+/* =========================================================
+   STRUCTURAL CONTINUITY CUE
+   ========================================================= */
+
+.section-signal {
+  position: relative;
+}
+
+.section-signal::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1px;
+  height: 100%;
+  background: rgba(255,255,255,0.06);
+  opacity: 0.6;
+}
+
+/* =========================================================
+   MASTER CONTENT COLUMN — LOCKED
+   ========================================================= */
+
+.content-column {
+  width: 100%;
+  max-width: 1680px;
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+/* =========================================================
+   CONTENT MODES
+   ========================================================= */
+
+.content-editorial {
+  max-width: 48rem;
+}
+
+.content-structural,
+.content-operational {
+  width: 100%;
+}
+
+/* =========================================================
+   SYSTEM GRID
+   ========================================================= */
+
+.system-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(3rem, 6vw, 6rem);
+  align-items: start;
+}
+
+/* =========================================================
+   TYPOGRAPHY
+   ========================================================= */
+
+.section-eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.section-title {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  line-height: 1.1;
+  font-weight: 500;
+}
+
+.section-intro {
+  margin-top: 1.5rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  max-width: 52ch;
+}
+
+/* =========================================================
+   ARCHITECTURAL CANVAS HELPERS
+   ========================================================= */
+
+.canvas-grid {
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 120px 120px;
+  opacity: 0.35;
+}
+
+.canvas-glass {
+  background:
+    radial-gradient(900px 600px at 20% 10%, rgba(255,255,255,0.04), transparent 60%),
+    radial-gradient(800px 500px at 80% 85%, rgba(255,255,255,0.025), transparent 65%);
+}
+
+/* =========================================================
+   HERO SIGNAL — VISUAL ONLY
+   ========================================================= */
+
+.hero-system-signal {
+  background-image: url("/hero/system-architecture.png");
+  background-repeat: no-repeat;
+  background-position: calc(100% - var(--page-gutter)) 50%;
+  background-size: clamp(560px, 46vw, 920px);
+  mix-blend-mode: screen;
+  opacity: 0.16;
+}
+
+/* =========================================================
+   SCROLLBAR HIDE
+   ========================================================= */
+
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* =========================================================
+   HERO STRUCTURAL FIELD — THEME AWARE
+   ========================================================= */
+
+.hero-structure {
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: 1400px auto;
+  opacity: 0.25;
+  filter: brightness(1.15) contrast(1.1);
+}
+
+/* Dark mode tuning */
+html:not([data-theme="light"]) .hero-structure {
+  filter: brightness(1.25) contrast(1.15);
+}
+
+/* Light mode tuning */
+[data-theme="light"] .hero-structure {
+  opacity: 0.18;
+  filter: brightness(0.85) contrast(1.05);
+}
+
+/* =========================================
+   FORM NORMALIZATION — DARK UI SAFE
+========================================= */
+
+input,
+textarea,
+select {
+  background-color: var(--canvas-base);
+  color: var(--text-primary);
+  appearance: none;
+}
+
+/* Chrome autofill override */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--text-primary);
+  -webkit-box-shadow: 0 0 0px 1000px var(--canvas-base) inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+.field-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.field-input {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border-radius: 10px;
+  background: var(--glass-bg);
+  border: 1px solid var(--ambient-tight);
+  color: var(--text-primary);
+  outline: none;
+}
+
+.field-input:focus {
+  border-color: var(--ambient-mid);
+  background: var(--glass-bg-strong);
+}
+
+/* =========================================================
+   SCROLL OFFSET — FIXED HEADER AWARE
+   ========================================================= */
+
+section[id] {
+  scroll-margin-top:calc(48px + 1rem);
+}
+html {
+  scroll-behavior: smooth;
+}
